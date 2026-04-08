@@ -1,4 +1,4 @@
 sample_id,source_plate,destination_plate,volume,well
 DNA001,Plate_A,Plate_B,50,A1
-DNA002,Plate_A,Plate_B,25,AA2
+DNA002,Plate_A,Plate_B,25,A2
 DNA003,Plate_C,Plate_D,100,B1
