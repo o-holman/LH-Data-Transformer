@@ -1,7 +1,7 @@
 import argparse
 
 from parser import load_csv
-from validator import validate_all
+from validator import validate_all, validate_rows
 from transformer import transform
 from reporter import generate_summary, print_summary
 from logger_config import setup_logger
@@ -47,6 +47,9 @@ def main():
 
         logger.info("Validating data")
         validate_all(df)
+        if not validate_rows(df):
+            print("WARNING:Validation errors found - see logs/validation_errors.json for details")
+            logger.warning("Validation errors found - see logs/validation_errors.json for details")
 
         logger.info("Transforming data")
         output_df = transform(df)

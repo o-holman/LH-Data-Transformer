@@ -1,6 +1,7 @@
 import re
 import pandas as pd
 import json
+import time
 
 """validate input data for required columns, value ranges, and duplicates"""
 
@@ -21,7 +22,30 @@ def validate_columns(df: pd.DataFrame):
 
     if missing:
         raise ValueError(f"Missing columns: {missing}")
+    
+def validate_rows(df: pd.DataFrame) -> bool:
+    """Check for invalid rows (e.g., missing values) and collect errors."""
+    failed_rows = []
+    for idx, row in df.iterrows():
+        errors = []
+        if row.isnull().any():
+            errors.append(f"Row {idx} has missing values")
+        if row["volume"] <= 0:
+            errors.append(f"Row {idx} has non-positive volume: {row['volume']}")
+        if row["volume"] > CONFIG_PARAMS["maximum_volume"]:
+            errors.append(f"Row {idx} has volume exceeding maximum: {row['volume']}")
+        if not validate_well(row["well"]):
+            errors.append(f"Row {idx} has invalid well: {row['well']}") 
+        
+        if errors:
+            failed_rows.append({
+                "row_index": idx,
+                "errors": errors
+            })
 
+        json.dump(failed_rows, open(f"logs/{time.strftime('%Y-%m-%d-%H-%M-%S')}_validation_errors.json", "w"), indent=4)
+
+    return failed_rows == []
 
 def validate_well(well: str) -> bool:
     """Validate well position format (e.g., A1, B12)."""
@@ -56,6 +80,6 @@ def validate_wells(df: pd.DataFrame) -> None:
 def validate_all(df: pd.DataFrame) -> None:
     """Run all validation checks on the DataFrame."""
     validate_columns(df)
-    validate_volumes(df)
+    # validate_volumes(df)
     validate_duplicates(df)
-    validate_wells(df)
+    #validate_wells(df)
