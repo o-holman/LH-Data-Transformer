@@ -2,3 +2,9 @@ sample_id,source_plate,destination_plate,volume,well
 DNA001,Plate_A,Plate_B,50,A1
 DNA002,Plate_A,Plate_B,25,A2
 DNA003,Plate_C,Plate_D,100,B1
+DNA004,Plate_C,Plate_D,75,B2y
+DNA005,Plate_E,Plate_F,200,C1
+DNA006,Plate_E,Plate_F,150,C2
+DNA007,Plate_G,Plate_H,3000,D111
+DNA008,Plate_G,Plate_H,250,D2
+DNA009,Plate_I,Plate_J,400,E1
