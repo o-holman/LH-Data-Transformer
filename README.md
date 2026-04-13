@@ -18,14 +18,17 @@ pip install -r requirements.txt
 
 ## Usage
 ```bash
-data-transformer --input data.json --output result.csv --format csv
+python src/cli.py --input-file sample_data/valid_input.csv --output-file output.csv
 ```
 
 ## Configuration
-Edit values in config.json to change tool's behaviour
+Edit values in config.json to change tool behavior and default file paths
 ```json
 {
-    "maximum_volume": 1000
+    "maximum_volume": 1000,
+    "default_input_file": "sample_data/valid_input.csv",
+    "default_output_file": "output.csv",
+    "log_file": "logs/workflow.log"
 }
 ```
 
