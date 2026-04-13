@@ -18,3 +18,11 @@ def print_summary(summary: dict) -> None:
     print(f"Rows processed: {summary['rows_processed']}")
     print(f"Unique samples: {summary['unique_samples']}")
     print(f"Total volume: {summary['total_volume']} uL")
+
+
+def log_summary(summary: dict, logger) -> None:
+    """Log summary statistics to the configured logger."""
+    logger.info("Workflow Summary")
+    logger.info("Rows processed: %s", summary["rows_processed"])
+    logger.info("Unique samples: %s", summary["unique_samples"])
+    logger.info("Total volume: %s uL", summary["total_volume"])
