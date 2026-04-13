@@ -3,7 +3,7 @@ import argparse
 from parser import load_csv
 from validator import validate_all
 from transformer import transform
-from reporter import generate_summary, print_summary
+from reporter import generate_summary, print_summary, log_summary
 from logger_config import setup_logger
 from exporter import export_json
 
@@ -61,6 +61,7 @@ def main():
 
         summary = generate_summary(df)
         print_summary(summary)
+        log_summary(summary, logger)
 
         logger.info("Process completed successfully")
 
